@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tangled — Landing Page Wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;700&family=Kalam:wght@300;400;700&family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --paper:#fdfaf3;
+    --paper-2:#f6f0e2;
+    --line:#2a2a2a;
+    --muted:#8a8a8a;
+    --red:#AE1F23;
+    --red-deep:#780000;
+    --red-soft:#e7b9bb;
+    --navy:#003049;
+    --blue:#669BBC;
+    --sketch: 'Kalam', 'Caveat', cursive;
+    --script: 'Caveat', cursive;
+    --hand: 'Gloria Hallelujah', cursive;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--sketch);}
+  body{
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(174,31,35,0.04), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(0,48,73,0.04), transparent 45%);
+    background-attachment: fixed;
+    min-height:100vh;
+  }
+
+  /* --------- Top workspace chrome --------- */
+  .chrome{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:1.5px dashed #2a2a2a;
+    padding:14px 22px 10px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .chrome-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .chrome h1{
+    margin:0; font-family:var(--script); font-weight:700;
+    font-size:30px; letter-spacing:.3px;
+  }
+  .chrome h1 .bullet{color:var(--red);}
+  .chrome .sub{
+    font-family:var(--hand); font-size:13px; color:#555;
+  }
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;}
+  .tab{
+    font-family:var(--sketch); font-size:15px; font-weight:700;
+    background:var(--paper); color:var(--ink);
+    border:1.5px solid var(--line);
+    padding:6px 12px 4px;
+    border-radius:20px 22px 18px 24px / 18px 22px 20px 24px;
+    cursor:pointer;
+    box-shadow: 2px 2px 0 rgba(0,0,0,.08);
+    transition: transform .1s, background .15s;
+  }
+  .tab:hover{transform: translate(-1px,-1px); box-shadow: 3px 3px 0 rgba(0,0,0,.1);}
+  .tab.active{ background:var(--red); color:#fff; border-color:var(--red-deep); }
+  .legend{
+    font-family:var(--hand); font-size:12px; color:#666;
+    margin-left:auto; max-width:460px; text-align:right;
+  }
+
+  /* --------- Panels --------- */
+  .panels{padding: 22px 22px 80px;}
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  /* --------- Grid of variants (layouts) --------- */
+  .layout-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  @media (max-width:1200px){ .layout-grid{grid-template-columns:1fr;} }
+
+  .variant{
+    background:var(--paper);
+    border:1.5px solid var(--line);
+    border-radius: 14px 18px 14px 20px / 16px 14px 20px 14px;
+    padding:18px;
+    position:relative;
+    box-shadow: 4px 5px 0 rgba(0,0,0,.07);
+  }
+  .variant-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    margin-bottom:12px;
+  }
+  .variant-name{
+    font-family:var(--script); font-weight:700; font-size:26px;
+  }
+  .variant-tag{
+    font-family:var(--hand); font-size:11.5px;
+    padding:3px 9px;
+    border:1.2px dashed var(--line);
+    border-radius:20px; color:#444;
+  }
+  .variant-note{
+    font-family:var(--hand); font-size:12.5px; color:#555;
+    margin: -4px 0 12px;
+    border-left:2px solid var(--red);
+    padding:2px 0 2px 8px;
+  }
+
+  /* --------- Wireframe canvas (the phone/desktop mock) --------- */
+  .wf{
+    aspect-ratio: 16/10;
+    background: var(--paper);
+    border:1.5px solid var(--line);
+    border-radius: 8px;
+    position:relative;
+    overflow:hidden;
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,.035) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .wf .nav{
+    position:absolute; top:0; left:0; right:0;
+    padding:10px 14px;
+    display:flex; align-items:center; gap:10px;
+    border-bottom:1px dashed rgba(0,0,0,.35);
+    background:rgba(253,250,243,.82);
+    backdrop-filter: blur(2px);
+    z-index: 3;
+  }
+  .wf .nav .brand{
+    font-family:var(--script); font-weight:700; font-size:20px; color:var(--red);
+  }
+  .wf .nav .links{display:flex; gap:12px; font-family:var(--hand); font-size:12px; color:#333;}
+  .wf .nav .cart{
+    margin-left:auto;
+    font-family:var(--hand); font-size:12px;
+    border:1.2px solid var(--line); border-radius:14px; padding:2px 10px;
+  }
+
+  /* generic wireframe primitives */
+  .box{ border:1.5px solid var(--line); border-radius:6px; background: rgba(255,255,255,.6);}
+  .box.dashed{ border-style:dashed; }
+  .box.filled{ background: #ededed; }
+  .box.red{ background: rgba(174,31,35,.12); border-color:var(--red); }
+  .box.navy{ background: rgba(0,48,73,.09); border-color:var(--navy); }
+  .lbl{
+    font-family:var(--hand); font-size:11px; color:#555;
+    position:absolute; top:6px; left:8px; letter-spacing:.2px;
+  }
+  .lbl.c{ left:50%; transform:translateX(-50%); }
+  .lbl.b{ top:auto; bottom:6px; }
+  .ph{ /* photo placeholder: crosshatch */
+    background:
+      repeating-linear-gradient(45deg, rgba(0,0,0,.08) 0 2px, transparent 2px 7px),
+      rgba(255,255,255,.55);
+    border:1.5px solid var(--line);
+    border-radius:6px;
+    position:relative;
+  }
+  .ph::after{
+    content:"photo";
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--hand); font-size:11px; color:#555;
+  }
+  .ph.logo::after{ content:"logo"; }
+  .ph.hero::after{ content:"hero product"; }
+  .ph.flower::after{ content:"flower"; }
+  .ph.clip::after{ content:"hair clip"; }
+  .ph.bow::after{ content:"bow"; }
+  .ph.star::after{ content:"star"; }
+  .ph.anim::after{ content:"bg animation ↓"; color:var(--red); }
+
+  .line{ height:1.5px; background:var(--line); }
+  .squig{
+    height:8px;
+    background:
+      radial-gradient(circle at 4px 4px, var(--line) 1.2px, transparent 1.5px) 0 0/8px 8px;
+    opacity:.55;
+  }
+  .btn-wf{
+    display:inline-block;
+    border:1.5px solid var(--line);
+    background:var(--red); color:#fff;
+    font-family:var(--sketch); font-weight:700; font-size:12px;
+    padding:5px 12px; border-radius: 20px 18px 22px 16px / 18px 20px 18px 22px;
+    box-shadow: 2px 2px 0 rgba(0,0,0,.18);
+  }
+  .btn-wf.ghost{ background:transparent; color:var(--line); }
+  .chip{
+    display:inline-block; font-family:var(--hand); font-size:10.5px;
+    border:1.2px solid var(--line); padding:1px 7px; border-radius:12px;
+    background:#fff;
+  }
+  .strike{
+    font-family:var(--hand); font-size:12px; color:#666;
+    line-height:1; padding:0; display:block;
+  }
+  .strike::before{
+    content:""; display:inline-block; width:30px; height:0; border-top:1.5px solid var(--line);
+    vertical-align:middle; margin-right:6px;
+  }
+  .wf h2{
+    font-family:var(--script); font-weight:700; color:var(--line);
+    margin:0;
+  }
+
+  /* ==== LAYOUT A: Classic centered hero ==== */
+  .la .hero{
+    position:absolute; inset: 44px 0 44% 0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:6px; text-align:center;
+    padding: 0 10%;
+  }
+  .la .hero h2{ font-size:34px; }
+  .la .hero .tag{ font-family:var(--hand); font-size:12px; color:#333; }
+  .la .hero .btns{ display:flex; gap:8px; margin-top:4px; }
+  .la .grid{
+    position:absolute; left:5%; right:5%; bottom:6%;
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; height:32%;
+  }
+  .la .grid .ph{height:100%;}
+
+  /* ==== LAYOUT B: Split / magazine ==== */
+  .lb .left{
+    position:absolute; top:50px; left:5%; width:44%; bottom:8%;
+    display:flex; flex-direction:column; gap:8px; justify-content:center;
+  }
+  .lb h2{ font-size:32px; line-height:.95;}
+  .lb .kicker{ font-family:var(--hand); font-size:11px; color:var(--red); letter-spacing:1.5px; text-transform:uppercase;}
+  .lb .copy{ font-family:var(--hand); font-size:12px; color:#444; }
+  .lb .right{
+    position:absolute; top:50px; right:5%; width:44%; bottom:8%;
+  }
+  .lb .right .ph{ width:100%; height:100%; }
+  .lb .cards{
+    position:absolute; right:-2%; bottom:-4%; display:flex; gap:6px;
+  }
+  .lb .cards .ph{ width:60px; height:72px; background-color:#fff; }
+
+  /* ==== LAYOUT C: Shop-grid first ==== */
+  .lc .title{
+    position:absolute; top:48px; left:0; right:0; text-align:center;
+  }
+  .lc .title h2{ font-size:30px; }
+  .lc .title .tag{ font-family:var(--hand); font-size:12px; }
+  .lc .cats{
+    position:absolute; top:92px; left:5%; right:5%;
+    display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
+  }
+  .lc .shelf{
+    position:absolute; left:4%; right:4%; top:130px; bottom:8%;
+    display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:1fr 1fr; gap:8px;
+  }
+  .lc .shelf .ph{ position:relative; }
+  .lc .shelf .ph .price{
+    position:absolute; right:4px; bottom:4px; font-family:var(--hand); font-size:10.5px;
+    background:#fff; border:1px solid var(--line); padding:0 5px; border-radius:8px;
+  }
+
+  /* ==== LAYOUT D: Scrapbook / asymmetric ==== */
+  .ld .stamp{
+    position:absolute; top:54px; left:6%;
+    font-family:var(--script); font-weight:700;
+    font-size:34px; line-height:.9;
+    transform: rotate(-4deg);
+  }
+  .ld .stamp small{ display:block; font-family:var(--hand); font-size:12px; font-weight:400; color:#444; transform:rotate(4deg); margin-top:4px; letter-spacing:.5px;}
+  .ld .ph-big{ position:absolute; top:52px; right:6%; width:34%; height:44%; transform: rotate(3deg);}
+  .ld .ph-sm1{ position:absolute; top:36%; left:18%; width:22%; height:28%; transform: rotate(-6deg);}
+  .ld .ph-sm2{ position:absolute; bottom:8%; right:18%; width:22%; height:26%; transform: rotate(4deg);}
+  .ld .ph-sm3{ position:absolute; bottom:10%; left:4%; width:22%; height:26%; transform: rotate(2deg);}
+  .ld .tape{
+    position:absolute; width:64px; height:14px; background: rgba(255,220,120,.55);
+    border: 1px dashed rgba(0,0,0,.3);
+  }
+  .ld .note{
+    position:absolute; font-family:var(--hand); font-size:11px; color:#333;
+    background: rgba(255,250,210,.85);
+    border:1px solid rgba(0,0,0,.4);
+    padding:4px 8px; border-radius:3px;
+    transform: rotate(-2deg);
+    box-shadow: 1px 2px 0 rgba(0,0,0,.1);
+  }
+  .ld .btn-wrap{ position:absolute; bottom:5%; left:6%; display:flex; gap:8px; }
+
+  /* --------- Animated backgrounds (inside .wf when data-bg is set) --------- */
+  .wf .anim-layer{
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+  }
+  /* bg: yarn (floating balls) */
+  .bg-yarn .ball{
+    position:absolute; width:46px; height:46px; border-radius:50%;
+    background:
+      repeating-radial-gradient(circle at 40% 40%, var(--red-soft) 0 3px, var(--red) 3px 5px),
+      var(--red);
+    box-shadow: inset -5px -6px 0 rgba(0,0,0,.15);
+    opacity:.22;
+    animation: float 9s ease-in-out infinite;
+  }
+  .bg-yarn .ball.n{ background:
+      repeating-radial-gradient(circle at 40% 40%, #c8d6e2 0 3px, var(--navy) 3px 5px),
+      var(--navy);}
+  .bg-yarn .ball:nth-child(1){ top:62%; left:8%; animation-delay:0s;}
+  .bg-yarn .ball:nth-child(2){ top:20%; left:70%; width:36px;height:36px; animation-delay:-3s;}
+  .bg-yarn .ball:nth-child(3){ top:75%; left:60%; width:58px;height:58px; animation-delay:-6s; opacity:.16;}
+  .bg-yarn .ball:nth-child(4){ top:30%; left:30%; width:28px;height:28px; animation-delay:-4s;}
+  .bg-yarn .ball:nth-child(5){ top:55%; left:85%; width:32px;height:32px; animation-delay:-2s;}
+  @keyframes float{
+    0%,100%{ transform: translateY(0) rotate(0deg);}
+    50%{ transform: translateY(-14px) rotate(14deg);}
+  }
+
+  /* bg: stitches (scrolling knit pattern) */
+  .bg-stitch::before{
+    content:""; position:absolute; inset:-20%;
+    background-image:
+      radial-gradient(ellipse 10px 6px at 10px 10px, rgba(174,31,35,.22) 0 45%, transparent 50%),
+      radial-gradient(ellipse 10px 6px at 30px 10px, rgba(0,48,73,.18) 0 45%, transparent 50%),
+      radial-gradient(ellipse 10px 6px at 20px 26px, rgba(102,155,188,.2) 0 45%, transparent 50%);
+    background-size: 40px 36px;
+    animation: drift 18s linear infinite;
+    opacity:.6;
+  }
+  @keyframes drift{
+    0%{ transform: translate(0,0) rotate(-2deg);}
+    100%{ transform: translate(-40px,-36px) rotate(-2deg);}
+  }
+
+  /* bg: thread (animated strand path) */
+  .bg-thread svg{ width:100%; height:100%; display:block; }
+  .bg-thread path{
+    fill:none; stroke: rgba(174,31,35,.35); stroke-width:1.5;
+    stroke-dasharray: 6 6;
+    animation: dash 6s linear infinite;
+  }
+  .bg-thread path.n{ stroke: rgba(0,48,73,.22); stroke-dasharray: 4 8; animation-duration: 9s;}
+  @keyframes dash{ to{ stroke-dashoffset:-96; } }
+
+  /* bg: granny squares (fading) */
+  .bg-granny{
+    display:grid; grid-template-columns: repeat(8, 1fr); grid-auto-rows: 1fr; gap:2px;
+  }
+  .bg-granny .sq{
+    background:
+      radial-gradient(circle at 50% 50%, transparent 22%, currentColor 23% 40%, transparent 41% 54%, currentColor 55% 66%, transparent 67%);
+    color: rgba(174,31,35,.18);
+    opacity:0;
+    animation: twinkle 7s ease-in-out infinite;
+  }
+  .bg-granny .sq.n{ color: rgba(0,48,73,.16); }
+  .bg-granny .sq.b{ color: rgba(102,155,188,.2); }
+
+  @keyframes twinkle{
+    0%,100%{ opacity:0; transform:scale(.85);}
+    50%{ opacity:1; transform:scale(1);}
+  }
+
+  /* --------- Animation preview tiles (large) --------- */
+  .anim-grid{
+    display:grid; grid-template-columns: repeat(2, 1fr); gap: 22px;
+  }
+  @media (max-width: 1100px){ .anim-grid{ grid-template-columns:1fr;} }
+  .anim-tile{
+    background:var(--paper);
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    padding:16px;
+    box-shadow: 4px 5px 0 rgba(0,0,0,.07);
+  }
+  .anim-tile .stage{
+    position:relative;
+    aspect-ratio: 16/8;
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    background:var(--paper);
+    overflow:hidden;
+    margin-top:8px;
+  }
+  .anim-tile h3{
+    margin:0; font-family:var(--script); font-size:24px; font-weight:700;
+  }
+  .anim-tile .desc{ font-family:var(--hand); font-size:12.5px; color:#444; margin-top:4px;}
+  .anim-tile .label-row{ display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+  .pick{
+    font-family:var(--hand); font-size:11.5px; color:#555;
+    border:1.2px dashed var(--line); border-radius:12px; padding:2px 8px;
+  }
+  .pick.good{ background: rgba(174,31,35,.08); color:var(--red); border-color:var(--red); }
+
+  /* --------- Tweaks panel --------- */
+  .tweaks{
+    position:fixed; right:18px; bottom:18px; z-index:80;
+    background:var(--paper);
+    border:1.5px solid var(--line); border-radius:14px;
+    padding:14px 16px; width:250px;
+    font-family:var(--sketch);
+    box-shadow: 4px 6px 0 rgba(0,0,0,.12);
+    display:none;
+  }
+  .tweaks.on{ display:block; }
+  .tweaks h4{ margin:0 0 8px; font-family:var(--script); font-size:22px; font-weight:700; color:var(--red);}
+  .tweaks label{ display:block; font-family:var(--hand); font-size:12px; margin:8px 0 4px;}
+  .tweaks .row{ display:flex; gap:6px; flex-wrap:wrap;}
+  .tweaks .swatch{
+    width: 100%; text-align:left;
+    font-family:var(--hand); font-size:11.5px;
+    padding: 4px 8px; border-radius:8px;
+    border:1.2px solid var(--line); background:#fff; cursor:pointer;
+  }
+  .tweaks .swatch.active{ background: var(--red); color:#fff; border-color:var(--red-deep);}
+  .tweaks .seg{ display:flex; gap:4px; }
+  .tweaks .seg button{
+    flex:1; font-family:var(--hand); font-size:11px;
+    padding: 4px 6px; border:1.2px solid var(--line); background:#fff; cursor:pointer;
+    border-radius: 8px;
+  }
+  .tweaks .seg button.active{ background:var(--line); color:#fff;}
+
+  /* sketchy corner stars */
+  .corner-star{ position:absolute; font-family:var(--script); color:var(--red); font-size:18px; font-weight:700; }
+  .pin{ position:absolute; width:10px; height:10px; background: var(--red); border-radius:50%; box-shadow: 0 0 0 1.5px var(--line), inset -2px -2px 0 rgba(0,0,0,.25); }
+
+  footer.end{
+    text-align:center; color:#666; font-family:var(--hand); font-size:12px;
+    padding: 24px 0 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="chrome">
+  <div class="chrome-row">
+    <h1><span class="bullet">✺</span> Tangled — landing page wireframes</h1>
+    <span class="sub">low-fi · exploring structure, not polish</span>
+    <div class="legend">
+      Four layout directions + four background-animation ideas.<br>
+      Pick 1 layout × 1 background to lock the direction before we go hi-fi.
+    </div>
+  </div>
+  <div class="chrome-row">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-panel="layouts">① Layouts</button>
+      <button class="tab" data-panel="anims">② Background animations</button>
+      <button class="tab" data-panel="combo">③ Combined preview</button>
+    </div>
+    <span class="sub" style="margin-left:auto">tweak panel → bottom right · toggle via Tweaks</span>
+  </div>
+</div>
+
+<div class="panels">
+
+  <!-- ================= PANEL 1: LAYOUTS ================= -->
+  <section class="panel active" id="panel-layouts">
+    <div class="layout-grid">
+
+      <!-- ========== A. Centered classic ========== -->
+      <div class="variant">
+        <div class="variant-head">
+          <div class="variant-name">A — Centered classic</div>
+          <span class="variant-tag">safe · conversion-first</span>
+        </div>
+        <div class="variant-note">Logo-forward hero, big headline, “shop now” CTA, 4-up product row below the fold. The expected shape — lowest risk.</div>
+        <div class="wf la">
+          <div class="anim-layer bg-yarn" aria-hidden="true">
+            <span class="ball"></span><span class="ball n"></span><span class="ball"></span><span class="ball n"></span><span class="ball"></span>
+          </div>
+          <div class="nav">
+            <span class="brand">Tangled ♡</span>
+            <span class="links"><span>shop</span><span>flowers</span><span>clips</span><span>about</span></span>
+            <span class="cart">bag (0)</span>
+          </div>
+          <div class="hero">
+            <div class="ph logo" style="width:110px;height:110px;border-radius:50%;"></div>
+            <h2>hand-crocheted,<br>made with love</h2>
+            <div class="tag">hair clips · bows · flower bouquets · keychains</div>
+            <div class="btns">
+              <span class="btn-wf">shop the shop →</span>
+              <span class="btn-wf ghost">custom orders</span>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="ph clip"></div>
+            <div class="ph bow"></div>
+            <div class="ph flower"></div>
+            <div class="ph star"></div>
+          </div>
+          <span class="corner-star" style="top:52%;left:6%;">✺</span>
+          <span class="corner-star" style="top:18%;right:8%;">✦</span>
+        </div>
+      </div>
+
+      <!-- ========== B. Editorial split ========== -->
+      <div class="variant">
+        <div class="variant-head">
+          <div class="variant-name">B — Editorial split</div>
+          <span class="variant-tag">story-led · warm</span>
+        </div>
+        <div class="variant-note">Left: headline + founder/dog story. Right: one hero photo anchored by overlapping product cards. Good for “made by a human” vibe.</div>
+        <div class="wf lb">
+          <div class="anim-layer bg-stitch" aria-hidden="true"></div>
+          <div class="nav">
+            <span class="brand">Tangled ♡</span>
+            <span class="links"><span>shop</span><span>story</span><span>custom</span><span>contact</span></span>
+            <span class="cart">bag (0)</span>
+          </div>
+          <div class="left">
+            <div class="kicker">·  hand-made · one-at-a-time  ·</div>
+            <h2>knots,<br>but the<br>good kind.</h2>
+            <div class="copy">crochet accessories stitched at home —<br>flowers that never wilt, clips that hold,<br>gifts that last.</div>
+            <div style="display:flex;gap:8px;margin-top:6px;">
+              <span class="btn-wf">shop →</span>
+              <span class="chip">est. by a very good dog</span>
+            </div>
+          </div>
+          <div class="right">
+            <div class="ph hero"></div>
+            <div class="cards">
+              <div class="ph flower"></div>
+              <div class="ph clip"></div>
+              <div class="ph bow"></div>
+            </div>
+          </div>
+          <span class="pin" style="top:54px;right:6%;"></span>
+          <span class="pin" style="bottom:10%;right:6%;"></span>
+        </div>
+      </div>
+
+      <!-- ========== C. Shop-grid first ========== -->
+      <div class="variant">
+        <div class="variant-head">
+          <div class="variant-name">C — Shop-grid first</div>
+          <span class="variant-tag">commerce · browsable</span>
+        </div>
+        <div class="variant-note">Minimal hero, max products. Category chips up top, 10-tile shelf. Best if the goal is “people buy stuff fast.”</div>
+        <div class="wf lc">
+          <div class="anim-layer bg-granny" aria-hidden="true" id="grannyC"></div>
+          <div class="nav">
+            <span class="brand">Tangled ♡</span>
+            <span class="links"><span>all</span><span>sale</span><span>new</span></span>
+            <span class="cart">bag (0)</span>
+          </div>
+          <div class="title">
+            <h2>the shop</h2>
+            <div class="tag">every piece handmade · ships in 3–5 days</div>
+          </div>
+          <div class="cats">
+            <span class="chip">hair clips</span>
+            <span class="chip">bows</span>
+            <span class="chip">flowers</span>
+            <span class="chip">keychains</span>
+            <span class="chip">made-to-order</span>
+          </div>
+          <div class="shelf">
+            <div class="ph clip"><span class="price">$8</span></div>
+            <div class="ph bow"><span class="price">$12</span></div>
+            <div class="ph flower"><span class="price">$10</span></div>
+            <div class="ph clip"><span class="price">$8</span></div>
+            <div class="ph star"><span class="price">$6</span></div>
+            <div class="ph flower"><span class="price">$14</span></div>
+            <div class="ph bow"><span class="price">$12</span></div>
+            <div class="ph clip"><span class="price">$8</span></div>
+            <div class="ph hero"><span class="price">$45</span></div>
+            <div class="ph flower"><span class="price">$10</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== D. Scrapbook ========== -->
+      <div class="variant">
+        <div class="variant-head">
+          <div class="variant-name">D — Scrapbook</div>
+          <span class="variant-tag">playful · crafty</span>
+        </div>
+        <div class="variant-note">Asymmetric photo collage with tilted tape, handwritten notes, stamped headline. Leans into the handmade feeling the hardest.</div>
+        <div class="wf ld">
+          <div class="anim-layer bg-thread" aria-hidden="true">
+            <svg viewBox="0 0 400 250" preserveAspectRatio="none">
+              <path d="M -20 40 C 80 10, 180 80, 260 50 S 420 90, 500 60"/>
+              <path class="n" d="M -20 180 C 80 220, 180 140, 260 200 S 420 160, 500 220"/>
+              <path d="M -20 110 C 80 140, 180 80, 260 130 S 420 100, 500 140"/>
+            </svg>
+          </div>
+          <div class="nav">
+            <span class="brand">Tangled ♡</span>
+            <span class="links"><span>shop</span><span>gallery</span><span>custom</span></span>
+            <span class="cart">bag (0)</span>
+          </div>
+          <div class="stamp">Tangled.<small>crocheted on the couch, shipped to you</small></div>
+          <div class="tape" style="top:50px; left:69%; transform:rotate(-8deg);"></div>
+          <div class="ph-big ph hero"></div>
+          <div class="tape" style="top:36%; left:19%; transform:rotate(12deg);"></div>
+          <div class="ph-sm1 ph flower"></div>
+          <div class="ph-sm2 ph clip"></div>
+          <div class="ph-sm3 ph bow"></div>
+          <div class="note" style="top:40%; right:4%;">new: poppy<br>bouquets 🌷</div>
+          <div class="note" style="bottom:38%; left:40%; transform:rotate(3deg);">made with <span style="color:var(--red)">♡</span> in [town]</div>
+          <div class="btn-wrap">
+            <span class="btn-wf">visit the shop</span>
+            <span class="btn-wf ghost">custom →</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= PANEL 2: ANIMATIONS ================= -->
+  <section class="panel" id="panel-anims">
+    <div class="anim-grid">
+
+      <div class="anim-tile">
+        <div class="label-row">
+          <h3>① Drifting yarn balls</h3>
+          <span class="pick good">on-theme · subtle</span>
+        </div>
+        <div class="desc">Semi-transparent red + navy yarn balls float up-and-down across the page at different speeds. Logo-adjacent (the dog’s red yarn ball), low distraction.</div>
+        <div class="stage">
+          <div class="anim-layer bg-yarn">
+            <span class="ball"></span><span class="ball n"></span><span class="ball"></span><span class="ball n"></span><span class="ball"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="anim-tile">
+        <div class="label-row">
+          <h3>② Knit stitch texture</h3>
+          <span class="pick">texture · ambient</span>
+        </div>
+        <div class="desc">A tiled pattern of V-shaped “stitches” slowly drifts diagonally, like fabric on a gentle breeze. Most texture-forward option.</div>
+        <div class="stage">
+          <div class="anim-layer bg-stitch"></div>
+        </div>
+      </div>
+
+      <div class="anim-tile">
+        <div class="label-row">
+          <h3>③ Loose threads</h3>
+          <span class="pick">elegant · minimal</span>
+        </div>
+        <div class="desc">A few wavy red & navy threads stretch across the page, dashes crawling along them like yarn being pulled. The quietest option.</div>
+        <div class="stage">
+          <div class="anim-layer bg-thread">
+            <svg viewBox="0 0 400 200" preserveAspectRatio="none">
+              <path d="M -20 40 C 80 10, 180 80, 260 50 S 420 90, 500 60"/>
+              <path class="n" d="M -20 150 C 80 180, 180 110, 260 160 S 420 130, 500 170"/>
+              <path d="M -20 95 C 80 120, 180 70, 260 110 S 420 90, 500 120"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="anim-tile">
+        <div class="label-row">
+          <h3>④ Granny squares</h3>
+          <span class="pick">bold · nostalgic</span>
+        </div>
+        <div class="desc">A grid of small ring-shaped crochet motifs fades in and out like twinkling stars. Most decorative; reads as clearly “crochet” even at a glance.</div>
+        <div class="stage">
+          <div class="anim-layer bg-granny" id="grannyPreview"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= PANEL 3: COMBO ================= -->
+  <section class="panel" id="panel-combo">
+    <div class="variant" style="max-width:1040px; margin:0 auto;">
+      <div class="variant-head">
+        <div class="variant-name">Combined preview</div>
+        <span class="variant-tag">mix & match</span>
+      </div>
+      <div class="variant-note" id="comboNote">Layout <b>A</b> · Background <b>①</b> — change via the Tweaks panel.</div>
+      <div id="comboStage" class="wf la" style="aspect-ratio: 16/9;">
+        <div class="anim-layer" id="comboAnim"></div>
+        <div class="nav">
+          <span class="brand">Tangled ♡</span>
+          <span class="links"><span>shop</span><span>flowers</span><span>clips</span><span>about</span></span>
+          <span class="cart">bag (0)</span>
+        </div>
+        <div class="combo-body"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Tweaks panel -->
+<div class="tweaks" id="tweaks">
+  <h4>Tweaks</h4>
+  <label>Layout (combo view)</label>
+  <div class="seg" id="segLayout">
+    <button data-l="la" class="active">A</button>
+    <button data-l="lb">B</button>
+    <button data-l="lc">C</button>
+    <button data-l="ld">D</button>
+  </div>
+  <label>Background animation</label>
+  <div class="row" id="bgList">
+    <button class="swatch active" data-bg="bg-yarn">① yarn balls</button>
+    <button class="swatch" data-bg="bg-stitch">② knit stitches</button>
+    <button class="swatch" data-bg="bg-thread">③ loose threads</button>
+    <button class="swatch" data-bg="bg-granny">④ granny squares</button>
+  </div>
+  <label>Line weight</label>
+  <div class="seg" id="segWeight">
+    <button data-w="thin">thin</button>
+    <button data-w="med" class="active">med</button>
+    <button data-w="bold">bold</button>
+  </div>
+</div>
+
+<footer class="end">
+  drawn rough on purpose. if you like a direction, tell me which layout + background and I'll take it to hi-fi.
+</footer>
+
+<script>
+  /* ---------- Tabs ---------- */
+  const tabs = document.querySelectorAll('#tabs .tab');
+  const panels = {
+    layouts: document.getElementById('panel-layouts'),
+    anims: document.getElementById('panel-anims'),
+    combo: document.getElementById('panel-combo'),
+  };
+  tabs.forEach(t=>{
+    t.addEventListener('click', ()=>{
+      tabs.forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      Object.values(panels).forEach(p=>p.classList.remove('active'));
+      panels[t.dataset.panel].classList.add('active');
+      if (t.dataset.panel === 'combo') renderCombo();
+      if (t.dataset.panel === 'anims' || t.dataset.panel === 'layouts') buildGrannies();
+    });
+  });
+
+  /* ---------- Build granny grids ---------- */
+  function buildGrannies(){
+    document.querySelectorAll('.bg-granny').forEach(g=>{
+      if (g.dataset.built) return;
+      g.dataset.built = '1';
+      const total = 8*5;
+      for(let i=0;i<total;i++){
+        const s = document.createElement('span');
+        s.className = 'sq' + (i%3===0?' n': i%3===1?' b':'');
+        s.style.animationDelay = (Math.random()*7).toFixed(2)+'s';
+        g.appendChild(s);
+      }
+    });
+  }
+  buildGrannies();
+
+  /* ---------- Edit-mode / Tweaks wiring ---------- */
+  const TWEAK_DEFAULS = /*EDITMODE-BEGIN*/{
+    "layout": "ld",
+    "bg": "bg-yarn",
+    "lineWeight": "med"
+  }/*EDITMODE-END*/;
+
+  let state = {...TWEAK_DEFAULS};
+
+  const tweaks = document.getElementById('tweaks');
+
+  window.addEventListener('message', (e) => {
+    const d = e.data || {};
+    if (d.type === '__activate_edit_mode') tweaks.classList.add('on');
+    if (d.type === '__deactivate_edit_mode') tweaks.classList.remove('on');
+  });
+  window.parent && window.parent.postMessage({type:'__edit_mode_available'}, '*');
+
+  function persist(partial){
+    state = {...state, ...partial};
+    window.parent && window.parent.postMessage({type:'__edit_mode_set_keys', edits: partial}, '*');
+  }
+
+  /* bg swatches */
+  document.querySelectorAll('#bgList .swatch').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.querySelectorAll('#bgList .swatch').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      persist({bg: b.dataset.bg});
+      renderCombo();
+    });
+  });
+  /* layout segs */
+  document.querySelectorAll('#segLayout button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.querySelectorAll('#segLayout button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      persist({layout: b.dataset.l});
+      renderCombo();
+    });
+  });
+  /* weight segs */
+  document.querySelectorAll('#segWeight button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.querySelectorAll('#segWeight button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      persist({lineWeight: b.dataset.w});
+      applyWeight();
+    });
+  });
+
+  function applyWeight(){
+    const w = ({thin:1, med:1.5, bold:2.4})[state.lineWeight];
+    document.documentElement.style.setProperty('--wf-weight', w+'px');
+    document.querySelectorAll('.box, .ph, .wf, .nav, .chip, .btn-wf').forEach(el=>{
+      el.style.borderWidth = w+'px';
+    });
+  }
+
+  /* ---------- Combo renderer ---------- */
+  const stage = document.getElementById('comboStage');
+  const anim = document.getElementById('comboAnim');
+  const note = document.getElementById('comboNote');
+
+  const LAYOUT_HTML = {
+    la: `
+      <div class="hero">
+        <div class="ph logo" style="width:120px;height:120px;border-radius:50%;"></div>
+        <h2>hand-crocheted,<br>made with love</h2>
+        <div class="tag">hair clips · bows · flower bouquets · keychains</div>
+        <div class="btns"><span class="btn-wf">shop the shop →</span><span class="btn-wf ghost">custom orders</span></div>
+      </div>
+      <div class="grid">
+        <div class="ph clip"></div><div class="ph bow"></div><div class="ph flower"></div><div class="ph star"></div>
+      </div>`,
+    lb: `
+      <div class="left">
+        <div class="kicker">·  hand-made · one-at-a-time  ·</div>
+        <h2>knots,<br>but the<br>good kind.</h2>
+        <div class="copy">crochet accessories stitched at home —<br>flowers that never wilt, clips that hold,<br>gifts that last.</div>
+        <div style="display:flex;gap:8px;margin-top:6px;"><span class="btn-wf">shop →</span><span class="chip">est. by a very good dog</span></div>
+      </div>
+      <div class="right">
+        <div class="ph hero"></div>
+        <div class="cards"><div class="ph flower"></div><div class="ph clip"></div><div class="ph bow"></div></div>
+      </div>`,
+    lc: `
+      <div class="title"><h2>the shop</h2><div class="tag">every piece handmade · ships in 3–5 days</div></div>
+      <div class="cats"><span class="chip">hair clips</span><span class="chip">bows</span><span class="chip">flowers</span><span class="chip">keychains</span><span class="chip">made-to-order</span></div>
+      <div class="shelf">
+        <div class="ph clip"><span class="price">$8</span></div><div class="ph bow"><span class="price">$12</span></div>
+        <div class="ph flower"><span class="price">$10</span></div><div class="ph clip"><span class="price">$8</span></div>
+        <div class="ph star"><span class="price">$6</span></div><div class="ph flower"><span class="price">$14</span></div>
+        <div class="ph bow"><span class="price">$12</span></div><div class="ph clip"><span class="price">$8</span></div>
+        <div class="ph hero"><span class="price">$45</span></div><div class="ph flower"><span class="price">$10</span></div>
+      </div>`,
+    ld: `
+      <div class="stamp">Tangled.<small>crocheted on the couch, shipped to you</small></div>
+      <div class="tape" style="top:50px; left:69%; transform:rotate(-8deg);"></div>
+      <div class="ph-big ph hero"></div>
+      <div class="tape" style="top:36%; left:19%; transform:rotate(12deg);"></div>
+      <div class="ph-sm1 ph flower"></div>
+      <div class="ph-sm2 ph clip"></div>
+      <div class="ph-sm3 ph bow"></div>
+      <div class="note" style="top:40%; right:4%;">new: poppy<br>bouquets 🌷</div>
+      <div class="note" style="bottom:38%; left:40%; transform:rotate(3deg);">made with <span style="color:var(--red)">♡</span> in [town]</div>
+      <div class="btn-wrap"><span class="btn-wf">visit the shop</span><span class="btn-wf ghost">custom →</span></div>`,
+  };
+
+  const BG_CONTENT = {
+    'bg-yarn': '<span class="ball"></span><span class="ball n"></span><span class="ball"></span><span class="ball n"></span><span class="ball"></span>',
+    'bg-stitch': '',
+    'bg-thread': `<svg viewBox="0 0 400 200" preserveAspectRatio="none">
+        <path d="M -20 40 C 80 10, 180 80, 260 50 S 420 90, 500 60"/>
+        <path class="n" d="M -20 150 C 80 180, 180 110, 260 160 S 420 130, 500 170"/>
+        <path d="M -20 95 C 80 120, 180 70, 260 110 S 420 90, 500 120"/></svg>`,
+    'bg-granny': '',
+  };
+  const LAYOUT_NAMES = {la:'A · Centered',lb:'B · Editorial',lc:'C · Shop-grid',ld:'D · Scrapbook'};
+  const BG_NAMES = {'bg-yarn':'① yarn balls','bg-stitch':'② knit stitches','bg-thread':'③ loose threads','bg-granny':'④ granny squares'};
+
+  function renderCombo(){
+    // layout class
+    stage.className = 'wf ' + state.layout;
+    stage.style.aspectRatio = '16/9';
+    const body = stage.querySelector('.combo-body');
+    body.className = 'combo-body';
+    body.innerHTML = LAYOUT_HTML[state.layout];
+    // move nav back to top if needed
+    // bg
+    anim.className = 'anim-layer ' + state.bg;
+    anim.innerHTML = BG_CONTENT[state.bg];
+    if (state.bg === 'bg-granny'){ buildGrannies(); }
+    note.innerHTML = `Layout <b>${LAYOUT_NAMES[state.layout]}</b> · Background <b>${BG_NAMES[state.bg]}</b>. Toggle via Tweaks →`;
+  }
+  // ensure combo renders even if not viewed first
+  renderCombo();
+</script>
+</body>
+</html>
